@@ -1,9 +1,9 @@
 class Periphery < Formula
   desc "Tool to identify unused Swift code"
   homepage "https://github.com/agoodkind/periphery"
-  url "https://github.com/agoodkind/periphery/releases/download/3.9.12-agoodkind.1/periphery-3.9.12-agoodkind.1-macos-arm64.zip"
-  version "3.9.12-agoodkind.1"
-  sha256 "5ac86b08e6535ab8b6ef7f48b161949f9ce6cd3b3101f71fa233ec0d234e5445"
+  url "https://github.com/agoodkind/periphery/releases/download/3.9.13-agoodkind.1/periphery-3.9.13-agoodkind.1-macos-arm64.zip"
+  version "3.9.13-agoodkind.1"
+  sha256 "da089983be5e95984bf3750722c04665a7e53993e020f2585cb6ea1e2d611c39"
   license "MIT"
 
   depends_on arch: :arm64
