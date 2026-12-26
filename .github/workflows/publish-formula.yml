@@ -1,0 +1,30 @@
+name: Publish formula
+
+# The Periphery release workflow pushes its formula to this branch with a
+# deploy key. GitHub cannot verify commits that a deploy key signs. This
+# workflow creates the commit on main through the GitHub API. GitHub signs it.
+on:
+  push:
+    branches: [periphery-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-formula
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Commit formula to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_BRANCH: main
+        run: .github/scripts/publish-formula.sh
